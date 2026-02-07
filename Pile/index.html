@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDAM BRICK - อิฐรักษ์โลก แข็งแรง เย็น ประหยัด</title>
+    <!-- Google Fonts: Kanit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        idam: {
+                            black: '#0f0f0f',
+                            dark: '#1a1a1a',
+                            gray: '#2e2e2e',
+                            yellow: '#fbbf24', // โทนเหลืองส้ม (Gold/Yellow)
+                            green: '#76c043',  // สีเขียวใบไม้ (ตามโลโก้จริง)
+                            blue: '#0071bc',   // สีน้ำเงินในใบไม้ (ตามโลโก้จริง)
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Kanit', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f0f0f; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #fbbf24; }
+        .hero-pattern {
+            background-image: radial-gradient(#fbbf24 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* ✨ Animations & Effects */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(251, 191, 36, 0.5);
+            }
+        }
+
+        @keyframes pulse-border {
+            0%, 100% {
+                border-color: rgba(251, 191, 36, 0.2);
+            }
+            50% {
+                border-color: rgba(251, 191, 36, 0.5);
+            }
+        }
+
+        @keyframes scroll-down {
+            0%, 20% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(12px);
+            }
+            80%, 100% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+        }
+
+        .scroll-indicator {
+            animation: scroll-down 2.5s cubic-bezier(0.17, 0.67, 0.83, 0.67) infinite;
+        }
+
+        @keyframes scroll-down {
+            0%, 20% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(12px);
+            }
+            80%, 100% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        section {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        section:nth-of-type(1) { animation-delay: 0s; }
+        section:nth-of-type(2) { animation-delay: 0.1s; }
+        section:nth-of-type(3) { animation-delay: 0.2s; }
+        section:nth-of-type(4) { animation-delay: 0.3s; }
+        section:nth-of-type(5) { animation-delay: 0.4s; }
+        section:nth-of-type(6) { animation-delay: 0.5s; }
+
+        /* Hero section floating logo */
+        .hero-logo {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Button hover effects */
+        .btn-premium {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease-in-out;
+        }
+
+        .btn-premium:hover::before {
+            left: 100%;
+        }
+
+        /* Card elevation effect */
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(251, 191, 36, 0.15);
+        }
+
+        /* Enhanced section backgrounds */
+        .section-gradient-1 {
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.95) 0%, rgba(26, 26, 26, 0.98) 100%);
+        }
+
+        .section-gradient-2 {
+            background: linear-gradient(180deg, rgba(26, 26, 26, 0.98) 0%, rgba(15, 15, 15, 0.95) 100%);
+        }
+
+        /* Image hover zoom effect */
+        .image-hover {
+            overflow: hidden;
+            border-radius: 0.125rem;
+        }
+
+        .image-hover img {
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .image-hover:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Text gradient effect */
+        .text-gradient {
+            background: linear-gradient(135deg, #fbbf24 0%, #76c043 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Enhanced navbar */
+        nav {
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Link underline hover effect */
+        nav a:not(.bg-idam-yellow) {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav a:not(.bg-idam-yellow)::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #fbbf24;
+            transition: width 0.3s ease;
+        }
+
+        nav a:not(.bg-idam-yellow):hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-idam-black text-white font-sans antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-idam-black/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo: IDAM BRICK Screenshot -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <img src="Image/Logo.png" alt="IDAM BRICK Logo" class="h-10 w-10 object-contain drop-shadow-[0_0_15px_rgba(251,191,36,0.3)]">
+                    <div class="flex flex-col leading-none justify-center">
+                        <span class="font-display text-2xl font-bold tracking-wider text-idam-yellow">IDAM <span class="text-white font-normal">BRICK</span></span>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="hover:text-idam-yellow transition-colors px-3 py-2 text-sm font-medium">หน้าแรก</a>
+                        <a href="#innovation" class="hover:text-idam-yellow transition-colors px-3 py-2 text-sm font-medium">นวัตกรรม</a>
+                        <a href="#comparison" class="hover:text-idam-yellow transition-colors px-3 py-2 text-sm font-medium">จุดเด่น</a>
+                        <a href="#team" class="hover:text-idam-yellow transition-colors px-3 py-2 text-sm font-medium">ทีมงาน</a>
+                        <a href="#contact" class="bg-idam-yellow text-black hover:bg-white px-5 py-2 rounded-sm text-sm font-bold transition-all shadow-[0_0_15px_rgba(251,191,36,0.3)]">ติดต่อเรา</a>
+                    </div>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="toggleMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white focus:outline-none">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-idam-dark border-t border-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="text-gray-300 hover:text-idam-yellow block px-3 py-2 rounded-md text-base font-medium">หน้าแรก</a>
+                <a href="#innovation" class="text-gray-300 hover:text-idam-yellow block px-3 py-2 rounded-md text-base font-medium">นวัตกรรม</a>
+                <a href="#team" class="text-gray-300 hover:text-idam-yellow block px-3 py-2 rounded-md text-base font-medium">ทีมงาน</a>
+                <a href="#contact" class="text-idam-yellow font-bold block px-3 py-2 rounded-md text-base">ติดต่อเรา</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-gradient-to-b from-idam-black via-[#1a1a2e] to-idam-dark">
+        <!-- Background Elements (Minimal) -->
+        <div class="absolute inset-0 hero-pattern opacity-10"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-idam-yellow/5 rounded-full blur-[120px]"></div>
+        
+        <!-- Decorative gradient orbs -->
+        <div class="absolute top-20 right-10 w-72 h-72 bg-idam-yellow/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-20 left-10 w-72 h-72 bg-idam-green/10 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10 text-center max-w-4xl px-4">
+            <!-- Minimal Logo Display (Large) -->
+            <div class="mb-10 flex justify-center">
+                <div class="w-40 h-40 md:w-52 md:h-52 relative hero-logo">
+                    <img src="Image/Logo.png" alt="IDAM BRICK logo" class="w-full h-full object-contain drop-shadow-[0_0_30px_rgba(251,191,36,0.3)] transition-transform duration-300">
+                </div>
+            </div>
+            
+            <h1 class="font-display text-6xl md:text-8xl font-bold mb-6 tracking-tight text-white leading-none">
+                IDAM <span class="text-idam-yellow">BRICK</span>
+            </h1>
+            
+            <p class="text-gray-400 text-lg md:text-xl mb-12 font-light tracking-wide max-w-2xl mx-auto border-t border-white/10 pt-8">
+                นวัตกรรมอิฐรักษ์โลกจากเถ้าชานอ้อย <br>
+                <span class="text-idam-green font-normal">Cooler. Stronger. Better.</span>
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <!-- PDF Download Button -->
+                <a href="PDF/แฮร่.pdf" download class="group btn-premium relative px-8 py-4 bg-transparent border border-white/20 text-white font-medium text-sm tracking-widest uppercase hover:border-white/50 hover:bg-white/5 transition-all duration-500 overflow-hidden rounded-sm">
+                    <span class="relative flex items-center gap-3">
+                        <i data-lucide="file-text" class="w-4 h-4 text-idam-yellow"></i>
+                        Company Profile (PDF)
+                    </span>
+                </a>
+                
+                <a href="#contact" class="btn-premium px-8 py-4 bg-idam-yellow text-black font-bold text-sm tracking-widest uppercase rounded-sm hover:bg-white transition-all shadow-[0_0_20px_rgba(251,191,36,0.3)] hover:shadow-[0_0_40px_rgba(251,191,36,0.6)] hover:scale-105 transform">
+                    ติดต่อเรา
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20">
+            <div class="flex flex-col items-center gap-2">
+                <p class="text-white/60 text-xs font-medium tracking-widest uppercase">Scroll</p>
+                <div class="scroll-indicator text-idam-yellow">
+                    <i data-lucide="chevron-down" class="w-6 h-6"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Innovation / Problem & Solution -->
+    <section id="innovation" class="py-24 bg-idam-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative image-hover">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-idam-yellow to-idam-green opacity-20 blur-lg rounded-sm group-hover:opacity-40 transition-opacity duration-500"></div>
+                    <img src="Image/เถ้า.jpg" alt="เถ้าชานอ้อย" class="relative rounded-sm shadow-xl w-full h-auto">
+                </div>
+                
+                <div>
+                    <h2 class="font-display text-4xl font-bold mb-6">จาก <span class="text-gray-500 line-through decoration-idam-yellow decoration-2">ของเหลือทิ้ง</span><br>สู่นวัตกรรม <span class="text-idam-green">Green Construction</span></h2>
+                    <p class="text-gray-300 mb-6 text-lg leading-relaxed">
+                        รู้หรือไม่? ประเทศไทยมีเถ้าชานอ้อยจากโรงงานน้ำตาลกว่า 6 แสนตันต่อปี ซึ่งก่อให้เกิดฝุ่น PM2.5 
+                        <br><br>
+                        <strong class="text-white">IDAM BRICK</strong> จึงนำวัสดุนี้มา Upcycling ผสานเทคโนโลยีพิเศษ จนได้อิฐที่มีคุณสมบัติเป็นฉนวนกันความร้อน ทนทาน และน้ำหนักเบา ช่วยลดการทำลายหน้าดินจากการขุดทราย
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 mt-8">
+                        <div class="bg-black/40 p-4 rounded-sm border-l-2 border-idam-yellow">
+                            <i data-lucide="wind" class="text-idam-yellow mb-2"></i>
+                            <h4 class="font-bold text-white">ลด PM 2.5</h4>
+                            <p class="text-sm text-gray-400">จากการกำจัดเถ้าชานอ้อย</p>
+                        </div>
+                        <div class="bg-black/40 p-4 rounded-sm border-l-2 border-idam-green">
+                            <i data-lucide="trees" class="text-idam-green mb-2"></i>
+                            <h4 class="font-bold text-white">Save Nature</h4>
+                            <p class="text-sm text-gray-400">ลดการใช้ทรายจากธรรมชาติ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison / Stats (Data Driven) -->
+    <section id="comparison" class="py-24 bg-idam-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-idam-yellow font-bold tracking-widest uppercase text-sm">Why Choose Us?</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mt-2 text-white">เหนือกว่าด้วย <span class="text-transparent bg-clip-text bg-gradient-to-r from-idam-yellow to-white">ตัวเลขที่พิสูจน์ได้</span></h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 1. Heat Insulation -->
+                <div class="card-hover bg-idam-gray p-8 rounded-sm hover:bg-gradient-to-br hover:from-gray-800 hover:to-gray-900 transition-all duration-300 border border-white/5 hover:border-idam-yellow/30 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i data-lucide="thermometer-sun" class="w-24 h-24 text-blue-500"></i>
+                    </div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-blue-500/20 rounded-full flex items-center justify-center text-blue-400">1</div>
+                        <h3 class="text-xl font-bold text-white">บ้านเย็นกว่าเดิม</h3>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1 text-gray-400">
+                                <span>อิฐมอญแดง</span>
+                                <span>70.8°C</span>
+                            </div>
+                            <div class="w-full bg-black h-2 rounded-full overflow-hidden">
+                                <div class="bg-red-500 h-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1 text-gray-400">
+                                <span>อิฐมวลเบา</span>
+                                <span>68.4°C</span>
+                            </div>
+                            <div class="w-full bg-black h-2 rounded-full overflow-hidden">
+                                <div class="bg-orange-500 h-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1 text-idam-green font-bold">
+                                <span>IDAM BRICK</span>
+                                <span>48.1°C</span>
+                            </div>
+                            <div class="w-full bg-black h-2 rounded-full overflow-hidden">
+                                <div class="bg-idam-green h-full" style="width: 50%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="mt-6 text-sm text-gray-400">*อุณหภูมิสะสมหลังได้รับความร้อน 30 นาที</p>
+                </div>
+
+                <!-- 2. Strength -->
+                <div class="card-hover bg-idam-gray p-8 rounded-sm hover:bg-gradient-to-br hover:from-gray-800 hover:to-gray-900 transition-all duration-300 border border-white/5 hover:border-idam-yellow/30 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i data-lucide="shield" class="w-24 h-24 text-idam-yellow"></i>
+                    </div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-idam-yellow/20 rounded-full flex items-center justify-center text-idam-yellow">2</div>
+                        <h3 class="text-xl font-bold text-white">แข็งแกร่งกว่า</h3>
+                    </div>
+
+                    <div class="flex flex-col items-center py-4">
+                        <div class="text-5xl font-display font-bold text-white mb-2">220 <span class="text-lg text-gray-400">ksc</span></div>
+                        <p class="text-idam-yellow font-medium">รับแรงอัดได้สูงสุด (28 วัน)</p>
+                    </div>
+                    <div class="mt-4 space-y-2 text-sm text-gray-400 border-t border-white/10 pt-4">
+                        <div class="flex justify-between">
+                            <span>อิฐมวลเบา</span>
+                            <span>33.4 ksc</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>อิฐมอญ</span>
+                            <span>32.1 ksc</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Cost Saving -->
+                <div class="card-hover bg-idam-gray p-8 rounded-sm hover:bg-gradient-to-br hover:from-gray-800 hover:to-gray-900 transition-all duration-300 border border-white/5 hover:border-idam-yellow/30 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i data-lucide="coins" class="w-24 h-24 text-green-400"></i>
+                    </div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 bg-green-400/20 rounded-full flex items-center justify-center text-green-400">3</div>
+                        <h3 class="text-xl font-bold text-white">ประหยัดกว่า</h3>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-end border-b border-white/10 pb-2">
+                            <span class="text-gray-400">ต้นทุนก่อผนัง/ตร.ม.</span>
+                            <span class="text-2xl font-bold text-white">~373 <span class="text-sm font-normal">บาท</span></span>
+                        </div>
+                        <div class="bg-black/40 p-3 rounded-sm">
+                            <p class="text-sm text-gray-300">เทียบกับอิฐมอญแดง (499 บาท)</p>
+                            <div class="text-green-400 font-bold mt-1">ประหยัดขึ้น 24%</div>
+                        </div>
+                        <div class="text-xs text-gray-500">
+                            *ช่วยลดปริมาณเหล็กโครงสร้างคานได้ 32% เนื่องจากน้ำหนักเบา
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product & Price -->
+    <section class="py-20 bg-idam-dark border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-display text-4xl font-bold mb-10">สเปกสินค้า</h2>
+            
+            <div class="card-hover bg-gradient-to-br from-black to-gray-900 border border-white/10 max-w-2xl mx-auto rounded-sm p-8 flex flex-col md:flex-row gap-8 items-center hover:border-idam-yellow/30">
+                <div class="w-full md:w-1/2">
+                    <!-- Placeholder for product image -->
+                    <div class="aspect-video bg-gray-800 rounded-sm flex items-center justify-center relative overflow-hidden group">
+                    
+                        <div class="absolute inset-0 flex items-center justify-center">
+                           <span class="font-display text-4xl font-bold text-white drop-shadow-lg">40x65x160</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 text-left space-y-4">
+                    <h3 class="text-2xl font-bold text-idam-yellow">IDAM BRICK Block</h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex justify-between border-b border-gray-800 pb-2">
+                            <span>ขนาด:</span> <span class="text-white">40 x 65 x 160 มม.</span>
+                        </li>
+                        <li class="flex justify-between border-b border-gray-800 pb-2">
+                            <span>น้ำหนัก:</span> <span class="text-white">116 กก./ตร.ม<div class=""></div></span>
+                        </li>
+                        <li class="flex justify-between border-b border-gray-800 pb-2">
+                            <span>การดูดซึมน้ำ:</span> <span class="text-idam-green font-bold">16.6%</span> (มาตรฐาน <25%)
+                        </li>
+                    </ul>
+                    <div class="pt-4">
+                        <p class="text-sm text-gray-400">ราคาเริ่มต้นเพียง</p>
+                        <div class="flex items-baseline gap-2">
+                            <span class="text-4xl font-display font-bold text-white">2.00</span>
+                            <span class="text-xl text-idam-yellow">บาท / ก้อน</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Team Section - Team Photo Display -->
+    <section id="team" class="py-32 bg-black border-t border-white/10 relative overflow-hidden">
+        <!-- Background decorative elements -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none">
+             <div class="w-96 h-96 bg-idam-yellow rounded-full blur-[150px] absolute -top-20 -left-20"></div>
+             <div class="w-96 h-96 bg-idam-green rounded-full blur-[150px] absolute bottom-0 right-0"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center mb-16">
+                <div class="inline-block mb-4">
+                    <span class="text-idam-yellow font-bold tracking-widest uppercase text-sm">Behind the Innovation</span>
+                </div>
+                <h2 class="font-display text-5xl md:text-6xl font-bold text-white tracking-tight mb-6">ทีมงาน</h2>
+                <div class="flex items-center justify-center gap-4">
+                    <div class="h-1 w-12 bg-gradient-to-r from-transparent to-idam-yellow"></div>
+                    <p class="text-gray-300 text-lg font-light">นวัตกรรมของเรา มาจากทีมคุณภาพ</p>
+                    <div class="h-1 w-12 bg-gradient-to-l from-transparent to-idam-yellow"></div>
+                </div>
+            </div>
+
+            <!-- Team Photo Display -->
+            <div class="max-w-5xl mx-auto mb-20">
+                <div class="relative group">
+                    <!-- Main Team Photo -->
+                    <div class="relative overflow-hidden rounded-lg shadow-2xl border border-idam-yellow/20 group-hover:border-idam-yellow/50 transition-all duration-500">
+                        <!-- Glow effect on hover -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"></div>
+                        
+                        <img src="Image/Team.png" alt="IDAM BRICK Team" class="w-full h-auto object-cover group-hover:scale-105 transition-all duration-500 filter group-hover:brightness-120 group-hover:contrast-110">
+                        
+                        <!-- Overlay text on hover -->
+                        <div class="absolute bottom-0 left-0 right-0 p-8 background-gradient-to-t from-black to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 translate-y-4 group-hover:translate-y-0 transform">
+                            <h3 class="text-2xl font-bold text-idam-yellow mb-2">ทีมงานคุณภาพ IDAM BRICK</h3>
+                            <p class="text-white text-sm leading-relaxed">นวัตกรรมจากเถ้าชานอ้อย สู่นวัตกรรม Green Construction ด้วยทีมงานที่มีความสามารถและมุ่งมั่น</p>
+                        </div>
+                    </div>
+
+                    <!-- Decorative corner accent -->
+                    <div class="absolute -top-2 -right-2 w-24 h-24 border-t-2 border-r-2 border-idam-yellow/30 rounded-tr-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="absolute -bottom-2 -left-2 w-24 h-24 border-b-2 border-l-2 border-idam-yellow/30 rounded-bl-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+        </div>
+    </section>
+
+    <!-- Awards & Partners -->
+    <section id="awards" class="py-20 bg-idam-dark border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">การันตีคุณภาพ</h2>
+                <div class="h-1 w-20 bg-idam-yellow mx-auto"></div>
+            </div>
+
+            <!-- Awards Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
+                <!-- Award 1 -->
+                <div class="card-hover bg-white/5 p-6 rounded-sm flex flex-col items-center justify-center text-center hover:bg-white/15 hover:shadow-lg border border-transparent hover:border-idam-yellow/50">
+                    <div class="text-idam-yellow font-bold text-xl mb-2">TED FUND</div>
+                    <p class="text-xs text-gray-400">ทุนสนับสนุนโครงการ IDEA</p>
+                </div>
+                <!-- Award 2 -->
+                <div class="card-hover bg-white/5 p-6 rounded-sm flex flex-col items-center justify-center text-center hover:bg-white/15 hover:shadow-lg border border-transparent hover:border-idam-yellow/50">
+                    <div class="text-idam-yellow font-bold text-xl mb-2">WINNER</div>
+                    <p class="text-xs text-gray-400">MSU BCG Hackathon 3</p>
+                </div>
+                <!-- Award 3 -->
+                <div class="card-hover bg-white/5 p-6 rounded-sm flex flex-col items-center justify-center text-center hover:bg-white/15 hover:shadow-lg border border-transparent hover:border-idam-yellow/50">
+                    <div class="text-idam-yellow font-bold text-xl mb-2">Startup Thailand</div>
+                    <p class="text-xs text-gray-400">League 2025</p>
+                </div>
+                <!-- Award 4 -->
+                <div class="card-hover bg-white/5 p-6 rounded-sm flex flex-col items-center justify-center text-center hover:bg-white/15 hover:shadow-lg border border-transparent hover:border-idam-yellow/50">
+                    <div class="text-idam-yellow font-bold text-xl mb-2">Mahasarakham</div>
+                    <p class="text-xs text-gray-400">University Research</p>
+                </div>
+            </div>
+
+            <!-- Partners -->
+            <div class="text-center">
+                <p class="text-gray-500 text-sm tracking-widest uppercase mb-6">Partners & Future Channels</p>
+                <div class="flex flex-wrap justify-center gap-8 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
+                    <!-- Text logos for partners -->
+                    <span class="text-2xl font-bold text-white">TRR GROUP</span>
+                    <span class="text-2xl font-bold text-white">Global House</span>
+                    <span class="text-2xl font-bold text-white">ไทวัสดุ</span>
+                    <span class="text-2xl font-bold text-white">นันทวัฒน์</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contact" class="py-20 bg-gradient-to-b from-idam-dark to-black relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-idam-gray rounded-sm p-8 md:p-12 border border-white/10 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-idam-yellow/10 rounded-full blur-3xl"></div>
+                
+                <div class="text-center mb-12">
+                    <h2 class="font-display text-3xl md:text-4xl font-bold mb-4">สนใจสั่งซื้อหรือเป็นตัวแทน?</h2>
+                    <p class="text-gray-400">ติดต่อทีมงาน IDAM BRICK โดยตรงเพื่อขอข้อมูลเพิ่มเติม</p>
+                </div>
+
+                <!-- Contact Options - Responsive Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
+                    <!-- Phone Contact -->
+                    <div class="card-hover group bg-gradient-to-br from-black/50 to-black/30 p-6 rounded-sm border border-white/10 hover:border-idam-yellow/50 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="w-14 h-14 bg-gradient-to-br from-idam-yellow/30 to-idam-yellow/10 rounded-full flex items-center justify-center flex-shrink-0 group-hover:shadow-lg group-hover:shadow-idam-yellow/50 transition-all duration-300">
+                                <i data-lucide="phone" class="w-7 h-7 text-idam-yellow"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm text-gray-400 uppercase tracking-wide font-medium">โทรสอบถาม</p>
+                                <a href="tel:0987957522" class="text-lg md:text-xl font-bold text-white hover:text-idam-yellow transition-colors break-all">
+                                    098-503-3410
+                                </a>
+                                <p class="text-xs text-gray-500 mt-1">(คุณไอ้น้องพิมพ์)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LINE Contact -->
+                    <div class="card-hover group bg-gradient-to-br from-black/50 to-black/30 p-6 rounded-sm border border-white/10 hover:border-green-500/50 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="w-14 h-14 bg-gradient-to-br from-green-500/30 to-green-500/10 rounded-full flex items-center justify-center flex-shrink-0 group-hover:shadow-lg group-hover:shadow-green-500/50 transition-all duration-300">
+                                <i data-lucide="message-circle" class="w-7 h-7 text-green-400"></i>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <p class="text-sm text-gray-400 uppercase tracking-wide font-medium">LINE Official</p>
+                                <a href="https://line.me/R/ti/p/@idambrick" target="_blank" class="text-lg md:text-xl font-bold text-white hover:text-green-400 transition-colors break-all">
+                                    @idambrick
+                                </a>
+                                <p class="text-xs text-gray-500 mt-1">แชทตรวจสอบสินค้า</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <form class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text" placeholder="ชื่อของคุณ" class="w-full bg-black/50 border border-gray-600 rounded-sm px-4 py-3 text-white focus:border-idam-yellow focus:bg-black/70 focus:outline-none focus:shadow-lg focus:shadow-idam-yellow/20 transition-all duration-300" required>
+                        <input type="tel" placeholder="เบอร์โทรศัพท์" class="w-full bg-black/50 border border-gray-600 rounded-sm px-4 py-3 text-white focus:border-idam-yellow focus:bg-black/70 focus:outline-none focus:shadow-lg focus:shadow-idam-yellow/20 transition-all duration-300" required>
+                    </div>
+                    <textarea rows="3" placeholder="ข้อความ / จำนวนที่ต้องการ" class="w-full bg-black/50 border border-gray-600 rounded-sm px-4 py-3 text-white focus:border-idam-yellow focus:bg-black/70 focus:outline-none focus:shadow-lg focus:shadow-idam-yellow/20 transition-all duration-300 resize-none"></textarea>
+                    <button class="btn-premium w-full bg-idam-yellow text-black font-bold py-4 rounded-sm hover:bg-white hover:shadow-[0_0_40px_rgba(251,191,36,0.4)] transition-all uppercase tracking-wider hover:scale-105 transform">ส่งข้อความ</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/10 pt-10 pb-6 text-center">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex items-center justify-center gap-2 mb-4 opacity-50">
+                 <!-- Mini Logo (image) -->
+                 <img src="Image/Logo.png" alt="IDAM BRICK logo" class="w-6 h-6 object-contain">
+                <span class="font-display font-bold text-gray-400">IDAM BRICK</span>
+            </div>
+            <p class="text-gray-600 text-sm">&copy; 2025 IDAM BRICK. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        function toggleMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
